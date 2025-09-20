@@ -1,0 +1,22 @@
+{
+  "model_name": "Traffic Sign Damage Detector",
+  "version": "1.0",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "output_classes": [
+    "undamaged",
+    "damaged"
+  ],
+  "architecture": "ResNet50 + Custom Head",
+  "training_framework": "TensorFlow/Keras",
+  "usage": "Binary classification of traffic sign damage",
+  "instructions": [
+    "1. Load model with tf.keras.models.load_model()",
+    "2. Preprocess images to 224x224 RGB and normalize to 0-1",
+    "3. Use model.predict() for inference",
+    "4. Threshold at 0.5 for binary classification"
+  ]
+}

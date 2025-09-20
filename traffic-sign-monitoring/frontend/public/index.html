@@ -1,0 +1,105 @@
+<!-- ====================================
+// frontend/public/index.html - Main HTML Template
+// ==================================== -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d6efd" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="AI-powered traffic sign damage detection and monitoring system. Automatically identify damaged traffic signs using computer vision technology." />
+    <meta name="keywords" content="traffic signs, damage detection, AI, computer vision, road safety, infrastructure monitoring" />
+    <meta name="author" content="Traffic Sign Monitor Team" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Traffic Sign Detection & Monitoring System" />
+    <meta property="og:description" content="AI-powered system for detecting and monitoring damaged traffic signs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png" />
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <title>Traffic Sign Monitor - AI-Powered Damage Detection</title>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 20px; text-align: center; font-family: Arial, sans-serif;">
+        <h2>JavaScript Required</h2>
+        <p>This application requires JavaScript to run. Please enable JavaScript in your browser settings and refresh the page.</p>
+        <p>For the best experience, we recommend using a modern browser like Chrome, Firefox, Safari, or Edge.</p>
+      </div>
+    </noscript>
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen" style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      color: white;
+      font-family: Arial, sans-serif;
+    ">
+      <div style="width: 60px; height: 60px; border: 4px solid rgba(255,255,255,0.3); border-top: 4px solid white; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;"></div>
+      <h3 style="margin: 0; font-weight: 300;">Loading Traffic Sign Monitor...</h3>
+      <p style="margin: 10px 0 0 0; opacity: 0.8;">AI-Powered Infrastructure Safety</p>
+    </div>
+    
+    <style>
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .loading-hidden {
+        display: none !important;
+      }
+    </style>
+    
+    <!-- Main React App Container -->
+    <div id="root"></div>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('%PUBLIC_URL%/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+      
+      // Hide loading screen when React loads
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          const loadingScreen = document.getElementById('loading-screen');
+          if (loadingScreen) {
+            loadingScreen.classList.add('loading-hidden');
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
